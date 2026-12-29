@@ -1,30 +1,35 @@
-// Independent joint playback in SVG space. The idle loop doesn't wait for a pointer.
+// Independent joint playback in SVG space (lazy zero-regex plume cache).
 (()=>{
- const reduced=matchMedia('(prefers-reduced-motion: reduce)'),pi=2*Math.PI,s=Math.sin,c=Math.cos;
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)'),small=matchMedia('(max-width:760px)'),pi=2*Math.PI,s=Math.sin,c=Math.cos;
  const dialog=document.querySelector('#dialog'),helper=document.querySelector('#assistant'),hero=document.querySelector('.pilot');
  function plume(svg){
   const tail=svg.querySelector('.kr-plume'),tip=tail.querySelector('.kr-tip');
-  const bands=[...tail.children].slice(0,4),sources=bands.map(el=>el.getAttribute('d'));
+  const bands=[...tail.children].slice(0,4);
+  const templates=bands.map(el=>{
+   const d=el.getAttribute('d'),parts=[],xs=[],ys=[],re=/(\d+) (\d+)/g;
+   let last=0,m;
+   while((m=re.exec(d))){parts.push(d.slice(last,m.index));xs.push(+m[1]);ys.push(+m[2]);last=re.lastIndex}
+   parts.push(d.slice(last));
+   return {parts,xs,ys};
+  });
   const count=144;
-  let frames,amount,previous=-1;
-  function compile(scale){
-   amount=scale;
-   frames=Array.from({length:count},(_,i)=>{
-    const a=i*pi/count;
-    const bend=x=>{
-     const k=Math.max(0,Math.min(1,(x-310)/358));
-     return scale*k*(58*s(a-2.05*k+2.05)+7*s(a*2-3*k+.6));
-    };
-    const curves=sources.map(d=>d.replace(/(\d+) (\d+)/g,(_,x,y)=>x+' '+(+y+bend(+x)).toFixed(1)));
-    return {curves,tip:'translate(0 '+bend(668).toFixed(1)+')'};
+  let frames=[],amount=-1,previous=-1;
+  function makeFrame(i,scale){
+   const a=i*pi/count;
+   const bend=x=>{const k=Math.max(0,Math.min(1,(x-310)/358));return scale*k*(58*s(a-2.05*k+2.05)+7*s(a*2-3*k+.6))};
+   const curves=templates.map(({parts,xs,ys})=>{
+    let out=parts[0];
+    for(let j=0;j<xs.length;j++)out+=xs[j]+' '+(ys[j]+bend(xs[j])).toFixed(1)+parts[j+1];
+    return out;
    });
+   return {curves,tip:'translate(0 '+bend(668).toFixed(1)+')'};
   }
   return (t,scale)=>{
-   if(scale!==amount){compile(scale);previous=-1}
+   if(scale!==amount){amount=scale;frames=new Array(count);previous=-1}
    const index=Math.floor(t*count/2.62)%count;
    if(index===previous)return;
    previous=index;
-   const frame=frames[index];
+   const frame=frames[index]||(frames[index]=makeFrame(index,scale));
    for(let i=0;i<4;i++)bands[i].setAttribute('d',frame.curves[i]);
    tip.setAttribute('transform',frame.tip);
   };
@@ -48,8 +53,8 @@
    const sleep=hero.classList.contains('sleep')&&fly;
    const a=sleep?.14:reduced.matches ? .27 : 1;
    t+=dt*(reduced.matches ? .55 : 1);
-   const p=t*pi/(2.14),f=t*pi/3.24;
-   const alert=fly&&hero.classList.contains("alert")?1:0;
+   const p=t*pi/2.14,f=t*pi/3.24;
+   const alert=fly&&hero.classList.contains('alert')?1:0;
    l(12*alert+a*(-5*s(p+.15)-9*twitch(f-1.24)+3*twitch(f-1.94)));
    r(-12*alert+a*(5*s(p-.45)+10*twitch(f-1.83)-3*twitch(f-2.5)));
    head(a*2.4*s(t*1.84)+(sleep?-13:0)+Number(svg.dataset.look||0),0,a*2*s(p-.5)+(sleep?24:0));
@@ -70,7 +75,7 @@
  function tick(now){
   raf=0;
   if(document.hidden||!visible.length)return;
-  const step=reduced.matches||document.documentElement.classList.contains('lite')?1000/30:1000/60;
+  const step=small.matches?1000/24:(reduced.matches||document.documentElement.classList.contains('lite')?1000/30:1000/60);
   if(now-last>=step-.85){
    const dt=Math.min(now-last,70)/1000;last=now;
    for(const move of visible)move(dt);
@@ -102,15 +107,18 @@
   for(const svg of list.keys())if(!svg.isConnected){observer?.unobserve(svg);list.delete(svg)}
   dialog.querySelectorAll('.km-rig').forEach(register);sync();
  }
- document.querySelectorAll('[data-komet] .km-rig').forEach(register);
- const changes=new MutationObserver(sync);
- changes.observe(helper,{attributes:true,attributeFilter:['hidden','class']});
- changes.observe(hero,{attributes:true,attributeFilter:['class']});
- changes.observe(document.documentElement,{attributes:true,attributeFilter:['class']});
- new MutationObserver(refresh).observe(dialog,{attributes:true,attributeFilter:['open'],childList:true,subtree:true});
- document.addEventListener('scenechange',sync);
- document.addEventListener('visibilitychange',sync);
- window.addEventListener('pageshow',sync);
- window.addEventListener('pagehide',()=>{cancelAnimationFrame(raf);raf=0});
- sync();
+ function init(){
+  document.querySelectorAll('[data-komet] .km-rig').forEach(register);
+  const changes=new MutationObserver(sync);
+  changes.observe(helper,{attributes:true,attributeFilter:['hidden','class']});
+  changes.observe(hero,{attributes:true,attributeFilter:['class']});
+  changes.observe(document.documentElement,{attributes:true,attributeFilter:['class']});
+  new MutationObserver(refresh).observe(dialog,{attributes:true,attributeFilter:['open'],childList:true,subtree:true});
+  document.addEventListener('scenechange',sync);
+  document.addEventListener('visibilitychange',sync);
+  window.addEventListener('pageshow',sync);
+  window.addEventListener('pagehide',()=>{cancelAnimationFrame(raf);raf=0});
+  sync();
+ }
+ requestAnimationFrame(()=>setTimeout(init,80));
 })();

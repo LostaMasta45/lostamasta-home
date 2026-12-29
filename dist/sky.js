@@ -133,5 +133,5 @@ function syncScene(){
 new ResizeObserver(resize).observe(hero);
 new IntersectionObserver(([e])=>{seen=e.isIntersecting;if(seen)wake();syncScene()}).observe(hero);
 document.addEventListener('motionchange',syncScene);
-resize();syncScene();
+requestAnimationFrame(()=>setTimeout(()=>{resize();syncScene()},80));
 })();
