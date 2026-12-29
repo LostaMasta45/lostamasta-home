@@ -1,0 +1,18 @@
+const fs=require('node:fs'),assert=require('node:assert/strict'),vm=require('node:vm');
+process.chdir(__dirname+'/dist');
+const html=fs.readFileSync('index.html','utf8'),css=fs.readFileSync('main.css','utf8')+fs.readFileSync('personal.css','utf8')+fs.readFileSync('express.css','utf8')+fs.readFileSync('world.css','utf8');
+for(const f of fs.readdirSync('.').filter(f=>f.endsWith('.js'))) new vm.Script(fs.readFileSync(f,'utf8'),{filename:f});
+const {profile,stack}=vm.runInNewContext(fs.readFileSync('profile.js','utf8')+';({profile,stack})');
+assert.equal(stack.length,8);
+assert.equal(profile.website,'https://website.lostamasta.id/');assert.equal(profile.video,'https://video.lostamasta.id/');
+const files=new Set([...html.matchAll(/(?:src|href|poster)="([^"#]+)"/g)].map(m=>m[1]).filter(f=>!f.startsWith('https:')));
+for(const m of css.matchAll(/url\((assets\/[^)]+)\)/g))files.add(m[1]);
+for(const m of html.matchAll(/href="#([^"]+)"/g))assert(html.includes('id="'+m[1]+'"'),m[1]);
+assert.match(html,/id="home"[\s\S]+?id="about"[\s\S]+?id="journey"[\s\S]+?id="stack"[\s\S]+?id="contact"[\s\S]+?id="work"/);
+assert(!/gallery.js|id="studio"|data-venture|id="brands"/.test(html));
+for(const id of ['personal','dayRange','window','notes','souvenir','postcard','copySky','recipient','ticket'])assert(html.includes('id="'+id+'"'));
+for(const f of ['k05-180','k08-400','k09-180','k10-180'])files.add('assets/komet/'+f+'.webp');
+files.add('assets/marble.webp');
+files.add('assets/komet/k12-240.webp');
+for(const f of files)assert(fs.statSync(f).size>0,f);
+console.log('OK · '+files.size+' local assets, scripts and styles · personal flow · 8 tools · both domains · anchors');

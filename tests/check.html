@@ -1,0 +1,119 @@
+<!doctype html><meta charset="utf-8"><title>Uji Losta Masta</title><style>body{margin:0}pre{white-space:pre-wrap;margin:0}iframe{display:block;border:0}</style><pre>Mulai · </pre><iframe height="835" title="Uji"></iframe>
+<script>
+const f=document.querySelector('iframe'),o=document.querySelector('pre'),wait=n=>new Promise(r=>setTimeout(r,n));
+f.width=parseInt(location.search.slice(1))||390;
+function ok(name,result=true){o.textContent+=name+(result?' ✓ ':' ✗ ');if(!result)throw Error(name)}
+f.onload=async()=>{
+ try{
+ const w=f.contentWindow,d=f.contentDocument,q=s=>d.querySelector(s),a=s=>[...d.querySelectorAll(s)],click=s=>q(s).click();
+ const close=async()=>{
+  const closed=new Promise(resolve=>q('dialog').addEventListener('close',resolve,{once:true}));
+  click('#close');await closed;
+ };
+ await d.fonts.ready;await wait(1050);
+ ok('layout '+w.innerWidth,d.documentElement.scrollWidth<=w.innerWidth);
+ if(w.innerWidth<1000){q('#menu .svg').dispatchEvent(new w.MouseEvent('click',{bubbles:true}));ok('menu',q('nav').offsetHeight);click('#menu')}
+ const joint=q('.kr-tip'),tail=joint.getAttribute('transform');
+ const pos=q('.pilot').getBoundingClientRect();
+ q('.pilot').dispatchEvent(new w.PointerEvent('pointermove',{bubbles:true,pointerType:'mouse',clientX:pos.left+5,clientY:pos.top+11}));
+ await wait(320);
+ ok('tail',tail!==joint.getAttribute('transform'));ok('gaze',q('.km-steer').style.transform);
+ o.textContent+='canvas '+q('#sphere').width+' · ';
+ const roles=['Web Developer','Video Editor','Agentic AI Builder','Digital Admin','Creative Technologist'];
+ ok('role byline',roles.includes(q('#roleLine').textContent));
+ const first=q('#roleLine').textContent;
+ for(let i=0;i<45&&first===q('#roleLine').textContent;i++)await wait(100);
+ ok('role autoplay',first!==q('#roleLine').textContent);
+ ok('no event',!/photobooth|\bevent\b/i.test(d.body.innerText));
+ a('[data-go]').forEach((b,i)=>{b.click();ok('role '+i,q('#role').textContent===roles[i])});
+ click('.planet-r');ok('wrap',q('#role').textContent===roles[0]);
+ click('.planet-l');ok('previous',q('#role').textContent===roles[4]);click('.ball');
+ for(let i=0;i<3;i++)click('.pilot');ok('egg',q('.bubble').textContent.includes('Hujan'));
+ click('#freeze');await wait(130);const frozen=joint.getAttribute('transform');await wait(150);ok('pause',frozen===joint.getAttribute('transform'));click('#freeze');
+ const init=q('html').dataset.theme||'dark';
+ async function themeChanged(value){
+  click('.theme');for(let i=0;i<35&&q('html').dataset.theme!==value;i++)await wait(60);
+  ok('theme '+value,q('html').dataset.theme===value)
+ }
+ await themeChanged(init==='dark'?'light':'dark');await themeChanged(init);
+ ok('exterior',q('.land')&&q('#stars')&&!q('.inside')&&!q('#tapes'));
+ ok('intro first',q('#home').nextElementSibling.id==='about'&&q('.intro a').hash==='#about'&&!q('.tile'));
+ click('#meet');click('summary');ok('ask Komet',q('dialog details[open] p').textContent.includes('Jombang'));await close();
+ q('#about').scrollIntoView({behavior:'instant'});await wait(320);
+ if(w.innerWidth<=760)ok('mobile jump',q('#km-traveller'));
+ await wait(200);
+ ok('planet',q('.ball').offsetWidth>80&&a('.pager button').length===5);
+ click('.ball');ok('planet switch',q('#role').textContent==='Video Editor');
+ for(const b of a('[data-go]')){b.click();await wait(35)}
+ click('.collection');ok('passport',a('.stampList li').length===6&&q('.stampList li:nth-child(3)').classList.contains('won'));await close();
+ q('#personal').scrollIntoView({behavior:'instant'});await wait(200);
+ click('.desk');click('.principle');click('.trivia');click('.pet');click('.cut');
+ ok('bento',q('.desk.sunlit')&&q('.principle.flipped')&&q('.trivia b').textContent==='2 / 3'&&q('.pet img').src.includes('10-180'));
+ click('.hometown');ok('map',q('.mapArt svg'));await close();
+ click('.find');ok('quick nav',q('#query'));await close();
+ q('#window').scrollIntoView({behavior:'instant'});await wait(300);
+ ok('panorama',q('.ridges svg')&&q('.hueset').children.length===5);
+ for(const t of [0,2,1]){click('button[data-hour="'+t+'"]');ok('sky '+t,q('.panorama').dataset.hour===String(t))}
+ for(let i=0;i<6;i++){q('#dayRange').value=i;q('#dayRange').dispatchEvent(new w.Event('input'));ok('time'+i,q('.panorama').dataset.step===String(i))}
+ ok('night',q('.daycard time').textContent.includes('23.00'));
+ q('.timeline article:nth-of-type(3)').scrollIntoView({behavior:'instant'});await wait(300);
+ ok('train',a('.timeline article').length===6&&q('.locomotive').style.transform.includes('translateY')&&q('.lastRail svg'));
+ q('#notes').scrollIntoView({behavior:'instant'});await wait(220);
+ click('[data-note="1"]');ok('ticket',q('#thought').textContent.includes('jeda'));
+ const rect=q('#ticket').getBoundingClientRect();ok('ticket visible',q('#ticket').contains(d.elementFromPoint(rect.left+rect.width/2,rect.top+rect.height/2))&&Number(w.getComputedStyle(q('#ticket')).zIndex)>0);
+ click('#ticket');ok('next note',q('#ticketTopic').textContent==='Empati');
+ q('#ticket').dispatchEvent(new w.KeyboardEvent('keydown',{key:'ArrowLeft'}));ok('prev note',q('#ticketTopic').textContent==='Ritme');
+ ok('carry to card',q('[data-gift="1"]').getAttribute('aria-pressed')==='true');
+ q('#orbit').scrollIntoView({behavior:'instant',block:'center'});await wait(350);
+ const center=el=>{const r=el.getBoundingClientRect();return [r.left+r.width/2,r.top+r.height/2]};
+ const core=()=>center(q('#orbit .core'));
+ const getPoints=()=>a('#orbit button').map(center),dist=(x,y)=>Math.hypot(x[0]-y[0],x[1]-y[1]);
+ await wait(500);
+ const before=getPoints(),anchor=core();
+ await wait(580);
+ const after=getPoints();
+ o.textContent+=' gerak '+dist(before[0],after[0]).toFixed(1)+'px · ';
+ ok('8 moving',after.length===8&&after.every((pt,i)=>dist(before[i],pt)>5));
+ const orbit=q('#orbit'),r=orbit.getBoundingClientRect();
+ function drag(type,x,y){orbit.dispatchEvent(new w.PointerEvent(type,{bubbles:true,isPrimary:true,pointerId:999,pointerType:'touch',clientX:r.left+x*r.width,clientY:r.top+y*r.height}))}
+ drag('pointerdown',.5,.1);drag('pointermove',.9,.5);
+ ok('drag',dist(after[0],getPoints()[0])>r.width*.4);
+ drag('pointerup',.9,.5);
+ ok('stable logo',dist(anchor,core())<1);
+ const widths=a('#orbit button').map(b=>Math.abs(b.getBoundingClientRect().width-b.offsetWidth));
+ ok('upright '+Math.max(...widths).toFixed(2),Math.max(...widths)<1);
+ click('#freeze');await wait(180);const held=getPoints();await wait(290);
+ ok('orbit pause',dist(held[0],getPoints()[0])<1);click('#freeze');
+ a('#orbit button').forEach(b=>b.click());ok('stack',q('#details strong').textContent==='HTML');
+ a('.filters button').forEach((b,i)=>{b.click();ok('filter'+i,a('#orbit button:not([hidden])').length===[8,4,3,2,3][i])});click('.filters button');
+ click('[data-lab=agent]');click('.task button:nth-child(2)');click('.pipeline button:last-child');ok('agent',q('.explain').textContent.includes('unggahan'));await close();
+ click('[data-lab=paint]');ok('palette',q('#result').value.includes('--brand'));await close();
+ click('[data-lab=motion]');a('.choices button')[2].click();ok('motion',q('#result').value.includes('rotate'));await close();
+ click('[data-lab=prompt]');a('.choices button')[4].click();ok('AI',q('#result').value.includes('9:16'));await close();
+ await wait(450);ok('orbit after click',dist(held[0],getPoints()[0])>4);
+ q('#souvenir').scrollIntoView({behavior:'instant'});
+ async function rendered(){for(let i=0;i<140&&q('#openCard').disabled;i++)await wait(60)}
+ await rendered();
+ ok('card ready',!q('#openCard').disabled);
+ q('#recipient').value='Komet';q('#recipient').dispatchEvent(new w.Event('input'));
+ ok('local name',q('#postcard').ariaLabel.includes('Komet'));
+ const sunrise=q('#changeLight').ariaLabel;click('#changeLight');await rendered();
+ if(q('#openCard').disabled)o.textContent+=q('#downloadStatus').textContent;
+ ok('day or night',q('#changeLight').ariaLabel!==sunrise&&!q('#openCard').disabled);
+ click('[data-gift="2"]');ok('change note',q('#postcard').ariaLabel.includes('sisi lain'));
+ await rendered();click('#openCard');await q('#fullCard').decode();
+ ok('full card',q('#fullCard').naturalWidth===1500&&q('#fullCard').naturalHeight===1000&&q('#save').href===q('#fullCard').src);await close();
+ const file=await (await w.fetch(q('#save').href)).blob();ok('PNG',file.size>45000&&file.type==='image/png');
+ ok('no overflow',d.documentElement.scrollWidth<=w.innerWidth);
+ q('#work').scrollIntoView({behavior:'instant'});await wait(1300);
+ ok('portals',q('.web').hostname==='website.lostamasta.id'&&q('.video').hostname==='video.lostamasta.id');
+ ok('two links',a('#work a').length===2&&q('#contact').contains(q('#work')));
+ ok('contact',q('[data-wa]').href.includes('6283122866975')&&q('[data-email]').href.startsWith('mailto:'));
+ ok('end',!q('#assistant').offsetWidth);
+ click('.collection');ok('6 badges',a('.stampList .won').length===6);await close();
+ ok('header fits',q('#menu').offsetWidth?q('#menu').getBoundingClientRect().right<=w.innerWidth:q('.tools').getBoundingClientRect().right<=w.innerWidth);
+ o.textContent+='DONE'
+ }catch(e){o.textContent+='FAIL '+e.stack}
+};
+f.src='../dist/index.html';
+</script>

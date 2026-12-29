@@ -1,0 +1,69 @@
+.komet,.km-air,.komet img{display:block;position:relative;width:100%;height:auto;pointer-events:none;user-select:none}
+.pilot{width:min(97%,720px,74vh);height:auto;aspect-ratio:16/9;top:49%;touch-action:manipulation}
+/* Keep the button stationary, even when the character leans towards its edge. */
+.km-steer{display:block;width:100%;border-radius:45%;transition:transform .19s cubic-bezier(.2,.65,.32,1)}
+.km-pupil{transition:transform 95ms ease-out}
+@media(prefers-reduced-motion:reduce){.pilot .km-steer{transform:none!important;transition:none}}
+.cosmos .satellite{z-index:1}
+.lite .drift .satellite{animation:none}
+@media(max-width:760px){.drift .codebox{offset-path:ellipse(4% 3% at 9% 13%)}.drift .pointer{offset-path:ellipse(4% 4% at 70% 17%)}.drift .stack{offset-path:ellipse(3% 3% at 86% 72%)}}
+html #assistant .chatK{width:92px;height:76px;display:grid;align-content:start;border:none;border-radius:38%;background:radial-gradient(ellipse,#a986ff74,transparent 70%);box-shadow:none;touch-action:manipulation}
+#assistant .komet{isolation:isolate;transition:scale .23s ease-out}
+#assistant .komet:after{content:"";display:block;position:relative;width:44%;height:17px;border:1px solid #ecddff;border-radius:20px;margin:-6% 0 0 17%;z-index:-1;background:radial-gradient(circle,white 2px,transparent 2.5px) center/33.333% 100% repeat-x,#7134ce;box-shadow:0 4px 10px #30195444}
+#assistant .chatK:is(:hover,:focus-visible) .komet{scale:1.08}
+#assistant .chatK:active .komet{scale:.94}
+#assistant #hideBot{right:-8px;top:-16px;width:28px;height:28px}
+@media(max-width:760px){html #assistant .chatK{width:75px;height:62px}}
+.q-guide .komet{width:86px;flex:none}
+.km-consult,.km-help{display:flex;align-items:center;gap:21px}
+.km-consult .komet,.km-help .komet{flex:none;width:clamp(80px,10vw,116px)}
+.km-consult h2,.km-help h2{font-size:clamp(26px,3vw,41px);margin:8px 0}
+.km-consult+.km-sub,.km-help+.km-sub{margin-top:14px}
+.km-actions{display:grid;gap:12px;margin-top:26px}
+.km-actions button{white-space:normal}
+.farewell .bye{animation:none;width:clamp(128px,14vw,202px)}
+@media(max-width:760px){
+ .pilot{width:100%;top:49%}
+ .cosmos{height:clamp(245px,74vw,370px)}
+ .km-consult,.km-help{gap:12px}
+ .km-consult .komet,.km-help .komet{width:72px}
+ .km-consult h2,.km-help h2{font-size:clamp(21px,6.5vw,29px)}
+ .q-guide .komet{width:65px}
+}
+
+.km-help .komet{width:clamp(64px,9vw,97px)}
+#dialog #content:has(.km-help) .km-actions .btn{width:100%}
+#assistant:has(.chatK:focus-visible) #hideBot{outline-offset:2px}
+.km-rig{display:block;overflow:visible;pointer-events:none;width:100%;height:auto}
+.km-lids,.kr-spark{opacity:0}
+.km-fly-pose .km-rig{aspect-ratio:16/9}
+.km-chat-pose .km-rig{aspect-ratio:3/2}
+.km-wave-pose .km-rig{aspect-ratio:1}
+/* The chat and hero never appear twice while the mobile cat is in flight. */
+#km-traveller{position:fixed;left:0;top:0;z-index:6;width:128px;height:72px;pointer-events:none;user-select:none}
+#km-traveller .km-facing{position:relative}
+#km-traveller.east .km-facing{transform:scaleX(-1)}
+#km-traveller .km-facing:after{content:"";position:absolute;top:27%;left:95%;width:5px;aspect-ratio:1;background:#fff5ce;border-radius:50%;box-shadow:9px 4px 1px #e7c9ff,16px 8px 0 -1px #bd98ff,26px 16px 0 -1px #ac75ff9a;animation:kmTrail .36s ease-out infinite}
+@keyframes kmTrail{from{opacity:1;transform:translate(0,0)}to{opacity:0;transform:translate(14px,6px)}}
+#km-traveller :is(.kr-front-a,.kr-front-b,.kr-rear-a,.kr-rear-b){animation-duration:.62s}
+#km-traveller .kr-tail{animation-duration:.86s}
+@media(max-width:760px){
+ #assistant{animation:none}
+ #assistant.km-left{left:16px;right:auto}
+ #assistant.km-left span{right:auto;left:109%;border-radius:16px 16px 16px 0}
+ #assistant.km-left #hideBot{right:auto;left:-8px}
+ #assistant .chatK{transition:opacity .15s}
+ #assistant.airborne{opacity:0;pointer-events:none}
+ #assistant.airborne button{pointer-events:none}
+ #assistant.airborne span{opacity:0}
+ .pilot.km-away,.pilot.km-returning{opacity:0;pointer-events:none}
+ .pilot.km-away:focus-visible,.pilot.km-returning:focus-visible{opacity:1}
+ .pilot.km-away *{animation-play-state:paused!important}
+ #assistant.km-left .km-rig{transform:scaleX(-1)}
+ #assistant.km-left .komet:after{margin-left:39%}
+}
+@media(prefers-reduced-motion:reduce){#km-traveller{display:none}}
+@media(max-width:760px){
+ #assistant{bottom:calc(16px + env(safe-area-inset-bottom) + var(--perch,0px))}
+ #assistant:not(:focus-within) span{display:none}
+}

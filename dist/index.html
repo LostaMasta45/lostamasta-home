@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Losta Masta — Web Developer, Video Editor &amp; Agentic AI Builder</title>
+<meta name="description" content="Kenalan dengan Losta Masta dari Jombang. Ceritaku tentang pengembangan web, editing video, agen AI, dan pengelolaan konten digital.">
+<meta name="theme-color" content="#08081c">
+<link rel="icon" href="assets/brand/01-Soft-Outline/Dark/LM-Soft-Favicon-Dark.svg">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="assets/jakarta.woff2">
+<script>try{if(localStorage['lm:sky']==='light')document.documentElement.dataset.theme='light'}catch{}</script>
+<link rel="stylesheet" href="komet.css">
+<link rel="stylesheet" href="komet-motion.css">
+<link rel="stylesheet" href="main.css"><link rel="stylesheet" href="personal.css">
+<script defer src="komet-rig.js"></script><script defer src="komet.js"></script><script defer src="komet-motion.js"></script><script defer src="komet-hops.js"></script>
+<script defer src="profile.js"></script><script defer src="app.js"></script><script defer src="space.js"></script><script defer src="lab.js"></script>
+<script defer src="sky.js"></script>
+<link rel="stylesheet" href="express.css">
+<script defer src="express.js"></script>
+<link rel="stylesheet" href="world.css">
+<script defer src="world.js"></script>
+</head>
+<body>
+<a class="skip" href="#about">Langsung ke perkenalan</a>
+<header><div class="shell top">
+<a class="logo" href="#home"><img src="assets/brand/01-Soft-Outline/Dark/LM-Soft-Horizontal-Dark.svg" width="768" height="126" alt="Losta Masta"></a>
+<nav id="nav" aria-label="Navigasi utama"><a href="#home" aria-current="location">Beranda</a><a href="#about">Tentang</a><a href="#journey">Perjalanan</a><a href="#notes">Catatan</a><a href="#souvenir">Kartu pos</a><a href="#contact">Kontak</a></nav>
+<div class="tools">
+<button class="circle collection" title="Paspor perjalanan" aria-label="Buka paspor perjalanan" data-icon="medal"></button>
+<button class="circle find" aria-label="Cari halaman (Ctrl K)" aria-keyshortcuts="Control+k Meta+k" title="Cari halaman · Ctrl K" data-icon="search"></button>
+<button class="circle theme" aria-label="Mode terang" data-icon="sun"></button>
+<a class="btn main magnet" href="#contact"><i data-icon="chat"></i>Sapa aku</a>
+<button id="menu" class="circle" aria-label="Menu" aria-expanded="false" aria-controls="nav" data-icon="menu"></button>
+</div></div></header>
+<main>
+<section id="home">
+<div class="land"><div class="clouds"></div><div class="mist"></div><div class="glimmer"></div><div class="lightbeam"></div></div>
+<div class="needles" aria-hidden="true"></div><canvas id="stars" aria-hidden="true"></canvas>
+<div class="shell greeting">
+<div class="intro">
+<div class="available"><span></span>Jombang, Indonesia · <time id="time"></time></div>
+<h1><small>Hi, I’m</small> <span class="ink">Losta Masta.</span></h1>
+<p class="mission" id="introRole"><span id="roleLine"><i data-icon="code"></i>Web Developer</span></p>
+<div class="actions"><a class="btn main magnet" href="#about"><i data-icon="person"></i>Kenalan dulu</a><a class="btn glass magnet" href="#journey"><i data-icon="route"></i>Perjalananku</a></div>
+</div>
+</div>
+<div class="guide"><button class="pilot" data-komet="fly" aria-label="Sapa Komet" title="Ketuk Komet tiga kali"></button><div class="bubble" hidden role="status"></div></div>
+<button class="knock" id="meet" aria-haspopup="dialog"><b></b>Tanya Komet</button>
+<div class="shell horizon">
+<div class="social"></div><a href="#about" class="scroll"><i class="mouse"></i>Gulir untuk kenalan</a><div class="controls"><button class="circle" id="freeze" aria-label="Jeda animasi" data-icon="pause"></button></div>
+</div>
+</section>
+
+<section id="about" class="block" aria-labelledby="aboutTitle">
+<div id="planetLab" class="shell split">
+<div class="bio">
+<span class="eyebrow">Tentang aku</span>
+<h2 id="aboutTitle">Di balik <span class="ink">Losta Masta.</span></h2>
+<p>Aku Losta, dari Jombang. Di ruang edit, aku memperhatikan setiap detik. Saat menulis kode, aku memikirkan berapa banyak waktu yang bisa dihemat orang lain.</p>
+<div class="pager" role="group" aria-label="Pilih peran"></div>
+<h3 class="roles" id="role"></h3><p class="lede"></p>
+</div>
+<div class="space" role="group" aria-label="Pilih planet untuk berganti cerita">
+<div class="system"><div class="satellites" aria-hidden="true"></div>
+<button class="moon planet-l" data-planet="saturn" aria-label="Digital Admin"><span></span></button>
+<div class="floating">
+<div class="tilt">
+<div class="rings rear"></div>
+<button class="ball" aria-label="Ganti planet. Geser untuk memutar." title="Geser untuk memutar · ketuk untuk berganti"><canvas id="sphere"></canvas></button>
+<div class="rings front"></div>
+</div>
+</div>
+<button class="moon planet-r" data-planet="venus" aria-label="Video Editor"><span></span></button>
+</div></div></div>
+</section>
+
+<section class="shell asleep" id="personal" aria-labelledby="personalTitle">
+<span class="eyebrow">Sisi lain</span><h2 id="personalTitle">Yang jarang <span class="ink">masuk frame.</span></h2>
+<div class="tiles">
+<button class="hometown" aria-label="Jombang, lihat cerita kota"><span class="streets" aria-hidden="true"></span><span class="pin" data-icon="pin"></span>
+<span class="caption"><small>Jawa Timur</small><strong>Jombang</strong><time id="localClock"></time></span></button>
+<button class="desk" aria-label="Ganti suasana meja kerja" aria-pressed="false"><span class="caption"><small>Meja kerjaku</small><strong>Mode fokus</strong></span><i data-icon="sun"></i><span class="workspace"></span></button>
+<button class="pet"><small>Teman perjalanan</small><strong>Hai, Komet!</strong><img width="180" height="180" loading="lazy" src="assets/komet/k05-180.webp" alt="Komet sedang duduk"></button>
+<button class="study" data-lab="agent"><small>Sedang kupelajari</small><strong>Agentic AI</strong><span class="neural" aria-hidden="true"></span></button>
+<button class="principle" aria-pressed="false"><i data-icon="book"></i><small>Prinsipku</small><strong>Coba dulu.<br>Rapikan lagi.</strong></button>
+<button class="cut" aria-label="Geser atau ketuk untuk memilih potongan video"><small>Ruang edit</small><strong>Di antara dua frame</strong><span class="film" aria-hidden="true"></span></button>
+<button class="trivia" aria-label="Fakta singkat, geser atau ketuk untuk berganti"><small>Di balik layar <b></b></small><strong></strong><span aria-hidden="true"></span></button>
+</div></section>
+<section id="window" class="asleep" aria-labelledby="viewTitle">
+<div class="shell window-head">
+<div><span class="eyebrow">Simulasi keseharian</span><h2 id="viewTitle">Sehari <span class="ink">bersamaku.</span></h2></div>
+<p>Dari ide pertama sampai catatan terakhir. Geser waktunya untuk melihat bagaimana satu hari kreatif bisa berjalan.</p>
+</div>
+<div class="panorama" data-hour="1">
+<div class="outside" aria-hidden="true">
+<div class="hues"><i></i><i></i><i></i></div><div class="sunset"></div>
+<div class="scene-stars"></div><div class="distant"></div><div class="ridges"></div><div class="trees"></div><div class="wires"></div><div class="closeup"></div>
+</div>
+<div class="daycard"><img alt="" width="90" height="90" loading="lazy" src="assets/komet/k09-180.webp"><div><time></time><strong></strong></div></div>
+<div class="dayparts" role="group" aria-label="Waktu pemandangan">
+<button data-hour="0"><i data-icon="sun"></i>Pagi</button><button data-hour="1" aria-pressed="true"><i data-icon="sunset"></i>Senja</button><button data-hour="2"><i data-icon="moon"></i>Malam</button>
+</div>
+</div>
+<div class="shell hours"><span>06.00</span><input id="dayRange" type="range" aria-label="Pilih waktu simulasi" min="0" max="5" value="3"><span>23.00</span></div>
+<div class="shell swatchbar"><p id="feeling"></p><button id="copySky" title="Salin warna HEX" aria-label="Salin palet pemandangan"><span class="hueset" aria-hidden="true"></span><span id="copyLabel" aria-live="polite">Salin warna</span><i data-icon="copy"></i></button></div>
+</section>
+
+<section id="journey" class="shell block split"><div class="heading"><span class="eyebrow">Perjalananku</span><h2>Dari ruang edit<br><span class="ink">ke dunia web.</span></h2><p>Aku mulai dari menyusun potongan video. Sekarang, aku juga menyusun alur kerja supaya punya lebih banyak waktu untuk bercerita.</p></div>
+<div class="timeline">
+<div class="locomotive" aria-hidden="true"><i data-icon="train"></i></div>
+<article><i data-icon="aperture"></i><h3>Menemukan cerita</h3><p>Foto mengajakku memperhatikan satu momen. Video membuatku penasaran dengan apa yang terjadi sesaat sebelum dan sesudahnya.</p></article>
+<article><i data-icon="video"></i><h3>Belajar memilih momen</h3><p>Di ruang edit, aku belajar melepas adegan yang kusuka kalau ternyata ceritanya lebih kuat tanpa adegan itu.</p></article>
+<article><i data-icon="calendar"></i><h3>Menata konten digital</h3><p>Mengurus konten mengajariku pentingnya hal-hal kecil. Nama file yang jelas dan jadwal tayang yang rapi memudahkan tim menemukan materi yang tepat.</p></article>
+<article><i data-icon="code"></i><h3>Membawa kebiasaan itu ke web</h3><p>Waktu menyusun halaman, aku sering merasa seperti sedang mengedit video. Ada bagian yang perlu muncul lebih dulu, ada juga yang cukup dipotong.</p></article>
+<article><i data-icon="terminal"></i><h3>Bereksperimen dengan agen AI</h3><p>Sekarang aku mencoba membagi pekerjaan dengan agen AI. Agen bisa memeriksa perubahan kode, lalu aku mencoba langsung hasilnya dari sisi pengguna.</p></article>
+<article><i data-icon="flask"></i><h3>Stasiun berikutnya</h3><p>Aku masih belajar. Saat ini, aku ingin tahu seberapa banyak cerita yang bisa disampaikan lewat satu gerakan kecil di layar.</p></article>
+</div></section>
+
+<section id="stack" class="block"><div class="shell split">
+<div><span class="eyebrow">Keseharian</span><h2>Di meja <span class="ink">kerjaku.</span></h2><p>Dari menyusun adegan sampai menguji kode, tiap alat punya peran. Putar orbitnya atau pilih ikon untuk membaca ceritanya.</p>
+<div class="filters" role="group" aria-label="Kategori alat"><button aria-pressed="true">Semua</button><button>Web</button><button>Kreatif</button><button>AI</button><button>Produktivitas</button></div>
+<div id="details" aria-live="polite"></div>
+<div id="playground"><strong>Ikut bereksperimen</strong>
+<div class="experiments">
+<button data-lab="paint"><i data-icon="aperture"></i>Warna</button>
+<button data-lab="motion"><i data-icon="video"></i>Gerak</button>
+<button data-lab="agent"><i data-icon="branch"></i>Agen AI</button>
+<button data-lab="prompt"><i data-icon="terminal"></i>Prompt</button>
+</div></div></div>
+<div id="orbit" role="group" aria-label="Peralatan kreatif"><div class="core"><img alt="LM" loading="lazy" src="assets/brand/01-Soft-Outline/Dark/LM-Soft-Symbol-Dark.svg"></div><span class="beam"></span><div class="wheel"></div></div></div></section>
+<section id="notes" class="block asleep" aria-labelledby="notesTitle">
+<div class="shell split">
+<div class="notes-text"><span class="eyebrow">Catatan perjalanan</span><h2 id="notesTitle">Yang selalu <br><span class="ink">kubawa.</span></h2>
+<p>Tiga hal yang ingin kuingat setiap kali mulai membuat sesuatu. Geser tiketnya atau pilih topik untuk membaca catatanku.</p>
+<div class="ticket-tabs" role="group" aria-label="Pilih catatan">
+<button data-note="0" aria-pressed="true">Fokus</button>
+<button data-note="1">Ritme</button>
+<button data-note="2">Empati</button>
+</div>
+</div>
+<div class="tickets" role="group" aria-label="Tiket catatan">
+<button class="ticket" id="ticket" aria-label="Baca catatan berikutnya" title="Geser atau ketuk untuk berganti catatan">
+<span class="stub"><span class="barcode"></span><span>JOMBANG</span></span>
+<span class="ticket-paper"><span class="ticket-top"><i data-icon="train"></i>LOSTA MASTA <span id="ticketTopic"></span></span>
+<strong id="thought"></strong><span id="reflection"></span>
+<span class="pass-mark"><img alt="" width="180" height="180" loading="lazy" src="assets/komet/k05-180.webp"></span>
+</span></button>
+</div>
+</div>
+</section>
+
+<section id="souvenir" class="block asleep" aria-labelledby="giftTitle">
+<div class="shell split">
+<div class="cardholder"><canvas width="1500" height="1000" id="postcard" role="img" aria-label="Kartu pos kereta Losta Masta"></canvas></div>
+<div class="gift-controls">
+<span class="eyebrow">Oleh-oleh dari Komet</span>
+<h2 id="giftTitle">Kartu pos <span class="ink">untukmu.</span></h2>
+<p>Bawa pulang satu catatan dari perjalanan ini. Pilih pesannya dan tulis nama panggilanmu di kartu.</p>
+<label for="recipient">Nama di kartu</label>
+<div class="recipient"><input type="text" id="recipient" placeholder="Teman perjalanan" maxlength="22" autocomplete="off">
+<button class="circle" id="changeLight" data-icon="sun" title="Ganti suasana kartu" aria-label="Ganti suasana kartu"></button></div>
+<div class="ticket-tabs" role="group" aria-label="Pesan di kartu">
+<button data-gift="0">Fokus</button><button data-gift="1">Ritme</button><button data-gift="2">Empati</button>
+</div>
+<div class="saves"><a class="btn main" id="save" aria-disabled="true" download="Kartu-Pos-Losta-Masta.png"><i data-icon="download"></i>Simpan PNG</a>
+<button id="openCard" aria-haspopup="dialog" disabled>Buka gambar</button></div>
+<small id="downloadStatus" role="status">Nama hanya diproses di perangkatmu.</small>
+</div></div>
+</section>
+<section class="farewell block" id="contact"><div class="shell"><div class="bye" data-komet="wave"></div><span class="eyebrow">Salam dari Jombang</span><h2>Terima kasih <span class="ink">sudah mampir.</span></h2><p>Sekarang giliranmu bercerita. Apa yang sedang kamu pelajari atau coba belakangan ini? Aku ingin mendengarnya.</p>
+<div class="actions"><a class="btn main magnet" data-wa><i data-icon="wa"></i>Chat WhatsApp</a><a class="btn glass magnet" data-email><i data-icon="mail"></i>Kirim email</a></div>
+<div id="work"><span>Portofolio</span><a class="web" href="https://website.lostamasta.id/"><i data-icon="code"></i>Website</a><a class="video" href="https://video.lostamasta.id/"><i data-icon="video"></i>Video</a></div>
+<a class="backHome" href="#home">Kembali ke awal</a>
+</div><div class="lastRail" aria-hidden="true"></div></section>
+</main>
+<footer><div class="shell"><a class="logo" href="#home"><img width="768" height="126" alt="Losta Masta" loading="lazy" src="assets/brand/01-Soft-Outline/Dark/LM-Soft-Horizontal-Dark.svg"></a><span>© 2026 Losta Masta</span><div class="social"></div><button class="searchBtn find">Navigasi cepat <kbd>Ctrl K</kbd></button></div></footer>
+<aside id="assistant" hidden><button class="chatK" data-komet="chat" aria-label="Ngobrol dengan Komet"></button><button id="hideBot" class="circle" aria-label="Sembunyikan Komet" data-icon="close"></button></aside>
+<div id="glow"></div><div id="warp"></div>
+<dialog id="dialog" aria-labelledby="heading"><button class="circle" id="close" aria-label="Tutup" data-icon="close"></button><div id="content"></div></dialog>
+</body></html>
