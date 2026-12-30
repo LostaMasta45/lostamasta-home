@@ -84,7 +84,7 @@ const planet=$('#planetLab');
 let inView=false;
 new IntersectionObserver(([e])=>{inView=e.isIntersecting;if(inView)score(planet.dataset.world)}).observe(planet);
 new MutationObserver(()=>{if(inView)score(planet.dataset.world)}).observe(planet,{attributes:true,attributeFilter:['data-world']});
-new IntersectionObserver(([e])=>{if(e.isIntersecting)score('5')}).observe($('#work'));
+new IntersectionObserver(([e])=>{if(e.isIntersecting)score('5')}).observe($('#work')||$('#contact .backHome')||$('#contact'));
 badge.onclick=()=>show('<span class="eyebrow">Komet Express</span><h2 id="heading">Paspor perjalanan</h2><p>'+badge.dataset.count+' dari 6 lencana terkumpul di perangkat ini.</p><ul class="stampList">'+stamps.map(([name,desc,symbol],i)=>'<li class="'+(collected.has(String(i))?'won':'')+'">'+icon(symbol)+'<div><strong>'+name+'</strong><p>'+desc+'</p></div><span>'+(collected.has(String(i))?'Diraih':'Terkunci')+'</span></li>').join('')+'</ul>');
 })();
 

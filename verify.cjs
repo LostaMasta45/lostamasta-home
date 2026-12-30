@@ -8,7 +8,7 @@ assert.equal(profile.website,'https://website.lostamasta.id/');assert.equal(prof
 const files=new Set([...html.matchAll(/(?:src|href|poster)="([^"#]+)"/g)].map(m=>m[1]).filter(f=>!f.startsWith('https:')));
 for(const m of css.matchAll(/url\((assets\/[^)]+)\)/g))files.add(m[1]);
 for(const m of html.matchAll(/href="#([^"]+)"/g))assert(html.includes('id="'+m[1]+'"'),m[1]);
-assert.match(html,/id="home"[\s\S]+?id="about"[\s\S]+?id="journey"[\s\S]+?id="stack"[\s\S]+?id="contact"[\s\S]+?id="work"/);
+assert.match(html,/id="home"[\s\S]+?id="about"[\s\S]+?id="journey"[\s\S]+?id="stack"[\s\S]+?id="contact"/);
 assert(!/gallery.js|id="studio"|data-venture|id="brands"/.test(html));
 for(const id of ['personal','dayRange','window','notes','souvenir','postcard','copySky','recipient','ticket'])assert(html.includes('id="'+id+'"'));
 for(const f of ['k05-180','k08-400','k09-180','k10-180'])files.add('assets/komet/'+f+'.webp');

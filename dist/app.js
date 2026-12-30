@@ -44,7 +44,7 @@ const paths={
 const icon=k=>'<svg class="svg" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="'+(k==='pause'?3:1.75)+'" stroke-linecap="round" stroke-linejoin="round"><path d="'+paths[k]+'"/></svg>';
 all('[data-icon]').forEach(el=>el.innerHTML=icon(el.dataset.icon));
 const wa='https://wa.me/'+profile.wa+'?text='+encodeURIComponent('Hai Losta, aku baru mampir ke halaman personalmu. Salam kenal!'),mail='mailto:'+profile.email;
-$('.web').href=profile.website;$('.video').href=profile.video;
+if($('.web'))$('.web').href=profile.website;if($('.video'))$('.video').href=profile.video;
 $('[data-wa]').href=wa;$('[data-email]').href=mail;
 all('.social').forEach(el=>el.innerHTML=[['instagram','Instagram',profile.instagram],['github','GitHub',profile.github],['mail','Email',mail],['wa','WhatsApp',wa]].filter(v=>v[2]).map(([id,label,url])=>'<a href="'+url+'" title="'+label+'" aria-label="'+label+'">'+icon(id)+'</a>').join(''));
 function clock(){
@@ -89,7 +89,7 @@ $('#meet').onclick=$('.chatK').onclick=kometChat;
 $('#hideBot').onclick=()=>{dismissed=true;sync()};
 const chapters=[['home','Beranda'],['about','Tentang aku'],['personal','Sisi lain'],['window','Sehari bersamaku'],['journey','Perjalananku'],['stack','Meja kerja'],['playground','Eksperimen'],['notes','Tiket cerita'],['souvenir','Kartu pos'],['contact','Kontak']];
 function finder(){
- const links=chapters.map(([id,label])=>[label,'#'+id]).concat([['Portofolio website',profile.website],['Portofolio video',profile.video],['WhatsApp',wa],['Instagram',profile.instagram]]);
+ const links=chapters.map(([id,label])=>[label,'#'+id]).concat([['WhatsApp',wa],['Instagram',profile.instagram]]);
  show('<h2 id="heading">Navigasi cepat</h2><input id="query" type="search" placeholder="Cari halaman atau tautan…" aria-label="Cari halaman atau tautan"><div class="linkList"></div>');
  const field=$('#query'),list=$('.linkList');
  const update=()=>{
